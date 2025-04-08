@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calificame</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #ff9a9e);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Reproductor */
+        .reproductor {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Carrusel de portadas */
+        .carrusel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .carrusel-inner {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carrusel-inner img {
+              width: 100%;
+              height: 400px; /* o el alto que tú desees */
+              object-fit: cover;
+             border-radius: 15px;
+             flex-shrink: 0;
+        }
+
+
+        .carrusel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: #ffffff;
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .carrusel-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carrusel-btn.anterior {
+            left: 10px;
+        }
+
+        .carrusel-btn.siguiente {
+            right: 10px;
+        }
+
+        /* Información de la canción */
+        .info .titulo {
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .info .artista {
+            margin: 5px 0 15px;
+            color: #e0e0e0;
+            font-size: 1em;
+        }
+
+        /* Barra de progreso */
+        .barra-progreso {
+            background-color: rgba(255, 255, 255, 0.3);
+            height: 5px;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .progreso {
+            background-color: #ff6f61;
+            height: 100%;
+            width: 0;
+            border-radius: 5px;
+            transition: width 0.1s linear;
+        }
+
+        /* Controles */
+        .controles {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .controles button {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .controles button:hover {
+            color: #ff6f61;
+            transform: scale(1.1);
+        }
+
+        .controles #play-pause {
+            font-size: 2em;
+        }
+
+        /* Botón fijo para la carta */
+        .carta-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ff6f61;
+            border: none;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .carta-btn:hover {
+            background-color: #ff4a4a;
+            transform: scale(1.05);
+        }
+
+        /* Responsividad */
+        @media (max-width: 600px) {
+            .reproductor {
+                width: 90%;
+                padding: 15px;
+            }
+            .info .titulo {
+                font-size: 1.3em;
+            }
+            .info .artista {
+                font-size: 0.9em;
+            }
+            .controles button {
+                font-size: 1.2em;
+            }
+            .carta-btn {
+                font-size: 0.9em;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reproductor">
+        <!-- Carrusel de portadas -->
+        <div class="carrusel">
+            <div class="carrusel-inner">
+                <img src="imagen3.png" alt="Portada 3">
+                <img src="IMG-20241223-WA0008.png" alt="Portada 7">
+                <img src="Screenshot_20250408_113546.jpg" alt="Portada 9">
+                <img src="Imagen de WhatsApp 2025-03-31 a las 12.37.50_7e91b14b.png" alt="Portada 5">
+                <img src="imagen7.png" alt="Portada 4">
+                <img src="ChatGPT Image 7 abr 2025, 03_10_56 p.m..png" alt="Portada 6">
+                <img src="Screenshot_20250408_113605.jpg" alt="Portada 12">
+                <img src="IMG-20250209-WA0002.png" alt="Portada 8">
+                <img src="Screenshot_20250408_113546.jpg" alt="Portada 13">
+                <img src="ChatGPT Image 7 abr 2025, 03_10_58 p.m..png" alt="Portada 10">
+                <img src="Imagen de WhatsApp 2025-04-06 a las 17.52.48_11da21f5.png" alt="Portada 11">
+                <img src="Screenshot_20250408_113521.jpg" alt="Portada 14">
+                <img src="Imagen de WhatsApp 2025-04-06 a las 17.52.48_676a74f9.png" alt="Portada 15">
+                <img src="dido.png" alt="Portada 16">
+                <img src="Screenshot_20250408_113503.jpg" alt="Portada 17">
+                <!-- Agrega más imágenes aquí -->
+            </div>
+            <button class="carrusel-btn anterior"><i class="fas fa-chevron-left"></i></button>
+            <button class="carrusel-btn siguiente"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Información de la canción -->
+        <div class="info">
+            <h2 class="titulo">Beanie</h2>
+            <p class="Chezile">Chezile</p>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="barra-progreso">
+            <div class="progreso"></div>
+        </div>
+
+        <!-- Controles de reproducción -->
+        <div class="controles">
+            <button id="shuffle"><i class="fas fa-random"></i></button>
+            <button id="anterior"><i class="fas fa-backward"></i></button>
+            <button id="play-pause"><i class="fas fa-play"></i></button>
+            <button id="siguiente"><i class="fas fa-forward"></i></button>
+            <button id="repeat"><i class="fas fa-redo"></i></button>
+        </div>
+    </div>
+
+    <!-- Botón fijo para la carta -->
+    <button class="carta-btn" onclick="window.location.href = 'carta.html';">Mejor Nadota</button>
+
+    <!-- Elemento de audio -->
+    <audio id="audio" src="Chezile Beanie Official Visualizer.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

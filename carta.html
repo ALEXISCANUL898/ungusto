@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadota</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #6a11cb, #ff9a9e, #6a11cb);
+            background-size: 200% 200%;
+            animation: fondoAnimado 10s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Asegura que el body ocupe al menos el 100% de la altura de la pantalla */
+            margin: 0;
+            padding: 20px; /* Agrega padding para evitar que el contenido toque los bordes */
+            box-sizing: border-box; /* Incluye el padding en el ancho y alto */
+        }
+
+        @keyframes fondoAnimado {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .carta {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px; /* Reducir el padding en móviles */
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .carta h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 2em; /* Reducir el tamaño de la fuente en móviles */
+            margin-bottom: 15px;
+            color: #1db954;
+        }
+
+        .carta p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em; /* Reducir el tamaño de la fuente en móviles */
+            line-height: 1.6; /* Ajustar el interlineado */
+            text-align: left;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .carta p:first-of-type {
+            margin-top: 0;
+        }
+
+        .carta p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .carta button {
+            background-color: #1db954;
+            border: none;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1em;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            width: 100%; /* Hacer que el botón ocupe todo el ancho en móviles */
+        }
+
+        .carta button:hover {
+            background-color: #1ed760;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .carta .firma {
+            font-style: italic;
+            text-align: right;
+            margin-top: 20px;
+            color: #777;
+        }
+
+        .destacado {
+            color: #ff6f61;
+            font-weight: bold;
+        }
+
+        /* Estilos específicos para móviles */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px; /* Reducir el padding en móviles */
+            }
+
+            .carta {
+                padding: 15px; /* Reducir el padding en móviles */
+            }
+
+            .carta h1 {
+                font-size: 1.8em; /* Reducir el tamaño de la fuente en móviles */
+            }
+
+            .carta p {
+                font-size: 0.9em; /* Reducir el tamaño de la fuente en móviles */
+                line-height: 1.5; /* Ajustar el interlineado */
+            }
+
+            .carta button {
+                padding: 10px 20px; /* Ajustar el padding del botón */
+                font-size: 0.9em; /* Reducir el tamaño de la fuente en móviles */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="carta">
+        <h1>Mejor nadota</h1>
+        <p>
+            Hola Karla,<br><br>
+            ¿Quién diría que después de tanto tiempo sin hablar nos volveríamos a encontrar y volveríamos a 
+            llevarnos como si nunca nos hubiéramos distanciado, jajaja.
+        </p>
+        <p>
+            Pues sé que no necesitas que te lo digan a cada rato, pero espero de corazón que cumplas todo lo que tienes en mente. 
+            Tal vez algún día volvamos a no hablar, pero no por eso quiere decir que no quiero saber que cumpliste tus metas. 
+            Espero que siempre sigas siendo esa persona increíble que conocí desde el primer día, porque esa esencia es la que te hace única y admirable.
+        </p>
+        <p>
+            Te deseo toda la suerte del mundo en todo lo que emprendas. Confía en ti misma,
+             porque tienes todo para lograr lo que te propongas. Eres una persona fuerte y capaz, y estoy seguro de que grandes cosas te esperan.
+        </p>
+        <p>
+            Nunca dejes de sonreir y no llores jajajaj.
+        </p>
+        <p class="firma">
+            ¡Espero mi invitación a tu graduación, jajaja!.
+        </p>
+        <button onclick="window.location.href = 'index.html';">Volver al Reproductor</button>
+    </div>
+</body>
+</html>
